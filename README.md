@@ -30,7 +30,7 @@ The system prompt adds a few rules: use 2024 if no year is given, report the 95%
 - **95% confidence interval** of the difference uses the unpooled standard error, since it estimates a difference that may not be zero.
 - **z-test** uses the pooled proportion, since it assumes under the null hypothesis that both groups share one rate.
 
-Checked against hand calculations for 2024 (difference -6.3 pp, CI -6.9 to -5.7, z = -20.9) and 2020 (difference -8.6 pp).
+Checked against independently computed reference values for 2024 (difference -6.3 pp, CI -6.9 to -5.7, z = -20.9) and 2020 (difference -8.6 pp).
 
 ## Data
 
@@ -69,4 +69,4 @@ echo "OPENAI_API_KEY=sk-..." > .env     # needed for the question tab only
 
 ## How this was built
 
-I built this prototype with help from an AI coding assistant (Claude). I wrote the calculations in `stats.py` myself, with hints, and checked them against hand calculations. The assistant wrote most of the data cleaning, app, and LLM integration code, which I reviewed and tested.
+I built this prototype with help from an AI coding assistant (Claude). I wrote the calculations in `stats.py` myself, with hints, and checked them against independently computed reference values. The assistant wrote most of the data cleaning, app, and LLM integration code, which I reviewed and tested.
