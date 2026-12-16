@@ -56,17 +56,41 @@ def make_map(data, year, highlight=()):
     return fig
 
 
+def summarize_call(call):
+    """One readable line per tool call: what was called, and the key numbers back."""
+    args = ", ".join(f"{k}={v}" for k, v in call["args"].items())
+    line = f"`{call['tool']}({args})`"
+    r = call["result"]
+    if "error" in r:
+        return f"{line}  \n→ error: {r['error']}"
+    if "difference" in r:
+        lo, hi = r["ci_95"]
+        return (f"{line}  \n→ {100 * r['group_a']['rate']:.1f}% vs {100 * r['group_b']['rate']:.1f}%, "
+                f"difference {100 * r['difference']:.1f} pp (95% CI {100 * lo:.1f} to {100 * hi:.1f}), "
+                f"z = {r['z']:.1f}, p = {r['p_value']:.1g}")
+    return f"{line}  \n→ map shown"
+
+
 def show_turn(turn, n):
     # n numbers the turn, so the same map can appear in several answers.
     with st.chat_message(turn["role"]):
         st.markdown(turn["content"])
-        for i, m in enumerate(turn.get("maps", [])):
-            st.plotly_chart(make_map(data, m["year"], m["highlight"]), key=f"map-{n}-{i}")
-        if turn.get("log"):
-            with st.expander("Tool calls"):
-                st.json(turn["log"])
+        if turn["role"] == "user":
+            return
+        left, right = st.columns([3, 2])
+        with left:
+            for i, m in enumerate(turn.get("maps", [])):
+                st.plotly_chart(make_map(data, m["year"], m["highlight"]), key=f"map-{n}-{i}")
+        with right:
+            if turn.get("log"):
+                st.markdown("**Tool calls behind this answer**")
+                for call in turn["log"]:
+                    st.markdown(summarize_call(call))
+                with st.expander("Raw tool results (JSON)"):
+                    st.json(turn["log"])
 
 
+st.set_page_config(page_title="Florida HIV Explorer", layout="wide")
 st.title("Florida HIV Viral Suppression Explorer")
 data = load_data()
 
