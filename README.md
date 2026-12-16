@@ -2,11 +2,7 @@
 
 Ask a question about HIV viral suppression in Florida counties in plain language. An LLM picks the right analysis, a two-proportion test computes the answer from the data, and the app shows the result with a county map.
 
-> "Is viral suppression in Miami-Dade lower than in the rest of Florida?"
->
-> In 2024, the viral suppression rate in Miami-Dade was 64.9%, which is 6.3 percentage points lower than the rest of Florida at 71.2%. The difference is statistically significant (95% CI: -6.9 to -5.7, p < 0.05).
->
-> *(followed by a map of Florida with Miami-Dade outlined)*
+![The app answering "Is viral suppression in Miami-Dade lower than in the rest of Florida?" with the result of a two-proportion test, a county map with Miami-Dade outlined, and the tool calls behind the answer](docs/screenshot.png)
 
 This is a small prototype I built in a few days to learn the tools behind GenAI data explorers for public health: data cleaning, choropleth maps, tests of proportions, and LLM tool calling.
 
